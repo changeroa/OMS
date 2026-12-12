@@ -22,3 +22,10 @@
 - 계정 생성, 결제 수단 등록, 유료 플랜 전환은 사람이 직접 한다.
 - 무료 한도를 넘는 값(더 큰 VM, 더 큰 디스크)으로 바꾸지 않는다. 바꿔야 하면 비용을 먼저 알린다.
 - 새 스택은 `stacks/<provider>-<resource>/`에 `versions.tf`, `variables.tf`, `main.tf`, `outputs.tf`, `terraform.tfvars.example`을 두고 `terraform fmt`와 `terraform validate`를 통과시킨다.
+
+## 가입 요청이 오면
+
+사용자가 "○○ 가입해줘"라고 하면, 세팅 전에 아래 문서를 먼저 읽고 그대로 따른다.
+
+1. `docs/SIGNUP-WORKFLOW.md` — 가입 절차와 안전 규칙(시크릿은 저장소에서 채우기만, 계정 생성·약관 동의·카드 인증·과금 직전마다 멈춰서 승인, 캡차·SMS·신분 확인은 사람에게 넘기기).
+2. `docs/SIGNUP-REQUIREMENTS.md`와 `catalog/signup-requirements.md` — 서비스별로 가입 때 요구하는 것과 사람이 직접 해야 하는 단계.
