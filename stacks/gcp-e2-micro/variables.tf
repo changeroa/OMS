@@ -1,0 +1,57 @@
+variable "project_id" {
+  description = "GCP 프로젝트 ID."
+  type        = string
+}
+
+variable "billing_account_id" {
+  description = "결제 계정 ID(XXXXXX-XXXXXX-XXXXXX). 예산 생성에 필요합니다."
+  type        = string
+}
+
+variable "region" {
+  description = "무료 e2-micro는 us-west1, us-central1, us-east1에서만 무료입니다."
+  type        = string
+  default     = "us-central1"
+  validation {
+    condition     = contains(["us-west1", "us-central1", "us-east1"], var.region)
+    error_message = "무료 리전(us-west1, us-central1, us-east1) 중 하나여야 합니다."
+  }
+}
+
+variable "zone" {
+  description = "region 안의 존(예: us-central1-a)."
+  type        = string
+  default     = "us-central1-a"
+}
+
+variable "disk_gb" {
+  description = "표준 영구 디스크 크기(GB). 무료 한도 30GB."
+  type        = number
+  default     = 30
+  validation {
+    condition     = var.disk_gb <= 30
+    error_message = "무료 한도(30GB)를 넘을 수 없습니다."
+  }
+}
+
+variable "ssh_user" {
+  description = "SSH 사용자 이름."
+  type        = string
+}
+
+variable "ssh_public_key" {
+  description = "SSH 공개 키 내용."
+  type        = string
+}
+
+variable "budget_currency" {
+  description = "결제 계정 통화(예: USD, KRW). 결제 계정 통화와 같아야 합니다."
+  type        = string
+  default     = "USD"
+}
+
+variable "budget_amount" {
+  description = "월 예산(정수, budget_currency 단위)."
+  type        = number
+  default     = 1
+}
