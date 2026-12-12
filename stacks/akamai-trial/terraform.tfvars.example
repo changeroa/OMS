@@ -1,0 +1,5 @@
+name = "<resource-name>"
+region = "<region>"
+instance_type = "<quoted-linode-type>"
+ssh_public_key = "<ssh-ed25519-public-key>"
+ssh_cidr = "<trusted-client-ipv4/32>"

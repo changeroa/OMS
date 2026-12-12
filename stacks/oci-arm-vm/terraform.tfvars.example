@@ -5,3 +5,8 @@ ssh_public_key     = "<ssh-ed25519 AAAA... 공개 키>"
 budget_alert_email = "<you@example.com>"
 # ocpus = 2
 # memory_gb = 12
+
+# 실제 콘솔 확인 후에만 account_plan_verified = true 추가
+
+# enable_public_ipv4 = false
+# ssh_cidr = "<승인된 IPv4/32>"

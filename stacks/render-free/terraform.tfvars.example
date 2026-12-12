@@ -1,0 +1,4 @@
+name = "<resource-name>"
+region = "<region>"
+image = "<registry/namespace/image>"
+digest = "<sha256-digest>"

@@ -1,4 +1,4 @@
-# 과금 가드: 월 예산 + 결제 알람. 인스턴스보다 먼저 만듭니다.
+# 지출 알림: 월 예산 + 결제 알람. 과금은 차단하지 않습니다.
 resource "aws_budgets_budget" "guard" {
   provider     = aws.billing
   name         = "oms-free-tier-guard"
@@ -40,7 +40,8 @@ resource "aws_key_pair" "this" {
 
 resource "aws_security_group" "ssh" {
   name        = "oms-ssh"
-  description = "SSH from owner IP only"
+  description = "SSH from one verified IPv4 address only"
+  vpc_id      = data.aws_subnet.target.vpc_id
 
   ingress {
     from_port   = 22
@@ -59,6 +60,7 @@ resource "aws_security_group" "ssh" {
 
 resource "aws_instance" "vm" {
   ami                    = data.aws_ami.al2023.id
+  subnet_id              = data.aws_subnet.target.id
   instance_type          = var.instance_type
   key_name               = aws_key_pair.this.key_name
   vpc_security_group_ids = [aws_security_group.ssh.id]
@@ -82,3 +84,5 @@ resource "aws_instance" "vm" {
     Name = "oms-free"
   }
 }
+
+data "aws_subnet" "target" { id = var.subnet_id }

@@ -1,0 +1,6 @@
+name = "<resource-name>"
+project_id = "<project-id>"
+region = "<region>"
+container_image = "<registry/image@sha256:digest>"
+
+runtime_service_account = "<runtime-service-account-email>"

@@ -12,3 +12,5 @@ output "budget_name" {
   description = "과금 가드 예산 이름."
   value       = aws_budgets_budget.guard.name
 }
+
+output "private_ip" { value = aws_instance.vm.private_ip }

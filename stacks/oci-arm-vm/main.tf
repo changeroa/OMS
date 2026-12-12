@@ -11,7 +11,7 @@ data "oci_core_images" "ubuntu_arm" {
   sort_order               = "DESC"
 }
 
-# 과금 가드: 무료 한도를 넘으면 실제 지출 1원부터 메일이 옵니다. 다른 리소스보다 먼저 만듭니다.
+# 지출 알림: 설정된 예산 대비 1% 경보를 신청합니다. 즉시 통지나 과금 차단을 보장하지 않습니다.
 resource "oci_budget_budget" "guard" {
   compartment_id = var.tenancy_ocid
   amount         = var.budget_amount
@@ -39,6 +39,7 @@ resource "oci_core_vcn" "this" {
 }
 
 resource "oci_core_internet_gateway" "this" {
+  count          = var.enable_public_ipv4 ? 1 : 0
   compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.this.id
   display_name   = "oms-igw"
@@ -47,9 +48,13 @@ resource "oci_core_internet_gateway" "this" {
 resource "oci_core_route_table" "this" {
   compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.this.id
-  route_rules {
-    destination       = "0.0.0.0/0"
-    network_entity_id = oci_core_internet_gateway.this.id
+  dynamic "route_rules" {
+    for_each = var.enable_public_ipv4 ? [1] : []
+    content {
+      destination       = "0.0.0.0/0"
+      destination_type  = "CIDR_BLOCK"
+      network_entity_id = oci_core_internet_gateway.this[0].id
+    }
   }
 }
 
@@ -60,23 +65,27 @@ resource "oci_core_security_list" "this" {
     destination = "0.0.0.0/0"
     protocol    = "all"
   }
-  ingress_security_rules {
-    source   = "0.0.0.0/0"
-    protocol = "6"
-    tcp_options {
-      min = 22
-      max = 22
+  dynamic "ingress_security_rules" {
+    for_each = var.ssh_cidr == null ? [] : [var.ssh_cidr]
+    content {
+      source   = ingress_security_rules.value
+      protocol = "6"
+      tcp_options {
+        min = 22
+        max = 22
+      }
     }
   }
 }
 
 resource "oci_core_subnet" "this" {
-  compartment_id    = var.compartment_ocid
-  vcn_id            = oci_core_vcn.this.id
-  cidr_block        = "10.0.1.0/24"
-  route_table_id    = oci_core_route_table.this.id
-  security_list_ids = [oci_core_security_list.this.id]
-  dns_label         = "pub"
+  compartment_id             = var.compartment_ocid
+  vcn_id                     = oci_core_vcn.this.id
+  cidr_block                 = "10.0.1.0/24"
+  route_table_id             = oci_core_route_table.this.id
+  security_list_ids          = [oci_core_security_list.this.id]
+  dns_label                  = "pub"
+  prohibit_public_ip_on_vnic = !var.enable_public_ipv4
 }
 
 resource "oci_core_instance" "vm" {
@@ -98,10 +107,22 @@ resource "oci_core_instance" "vm" {
 
   create_vnic_details {
     subnet_id        = oci_core_subnet.this.id
-    assign_public_ip = true
+    assign_public_ip = var.enable_public_ipv4
+  }
+
+  lifecycle {
+    precondition {
+      condition     = !var.enable_public_ipv4 || var.ssh_cidr != null
+      error_message = "공인 IPv4를 활성화할 때 SSH용 IPv4 /32를 지정하세요."
+    }
   }
 
   metadata = {
     ssh_authorized_keys = var.ssh_public_key
   }
+}
+
+moved {
+  from = oci_core_internet_gateway.this
+  to   = oci_core_internet_gateway.this[0]
 }

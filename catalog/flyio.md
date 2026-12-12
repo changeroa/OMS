@@ -16,8 +16,9 @@ Fly.io 스타트업 프로그램은 외부 투자 없이 자기 자금으로 운
 - 신청 링크: https://fly.io/startups/
 
 ## 주의할 점
-매달 5달러어치를 쓰려면 카드를 등록해야 합니다. 5달러를 넘는 사용량이 자동으로 청구되는지는 확인 못 함. 예전 플랜은 Discontinued Plans 문서에서 따로 안내합니다.
+매달 5달러어치를 쓰려면 카드를 등록해야 합니다. 월 5달러를 소진하면 종량제로 자동 전환되며, 초과분만이 아니라 당월 전체 사용량이 첫 사용분부터 표준 요율로 청구됩니다. 카드 없는 최초 1달러는 7일 한정으로, Machine의 연속 실행 시간은 5분입니다. 예전 플랜은 Discontinued Plans 문서에서 따로 안내합니다.
 
 ## 출처
+- https://fly.io/docs/about/free-trial/ : 월 한도 소진 시 자동 종량제 전환과 당월 전체 청구
 - https://fly.io/docs/about/pricing/ : Free 플랜 1달러와 월 5달러, Machine 3대 제한
 - https://fly.io/pricing.md : 스타트업 프로그램 대상과 신청 경로

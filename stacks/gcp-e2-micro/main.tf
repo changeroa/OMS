@@ -10,7 +10,7 @@ resource "google_project_service" "budgets" {
 
 data "google_project" "this" {}
 
-# 과금 가드: 이 프로젝트에서 지출이 생기면 결제 계정 관리자에게 메일이 갑니다.
+# 지출 알림: 결제 계정의 알림 설정과 수신자를 확인하세요. 과금은 차단하지 않습니다.
 resource "google_billing_budget" "guard" {
   billing_account = var.billing_account_id
   display_name    = "oms-free-tier-guard"
@@ -51,7 +51,7 @@ resource "google_compute_instance" "vm" {
   }
 
   network_interface {
-    network = "default"
+    subnetwork = var.subnetwork
     dynamic "access_config" {
       for_each = var.assign_public_ip ? [1] : []
       content {}
@@ -59,7 +59,15 @@ resource "google_compute_instance" "vm" {
   }
 
   metadata = {
-    ssh-keys = "${var.ssh_user}:${var.ssh_public_key}"
+    enable-oslogin         = "TRUE"
+    block-project-ssh-keys = "TRUE"
+  }
+
+  lifecycle {
+    precondition {
+      condition     = startswith(var.zone, "${var.region}-") && startswith(var.subnetwork, "projects/${var.project_id}/regions/${var.region}/subnetworks/") && data.google_project.this.billing_account == var.billing_account_id
+      error_message = "프로젝트의 연결 결제 계정과 무료 리전 내 존·서브넷이 모두 일치해야 합니다."
+    }
   }
 
   depends_on = [google_project_service.compute, google_billing_budget.guard]

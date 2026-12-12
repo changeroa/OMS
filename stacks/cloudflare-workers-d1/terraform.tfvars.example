@@ -1,3 +1,7 @@
 account_id = "<Cloudflare 계정 ID>"
 # name = "oms"
 # API 토큰은 export CLOUDFLARE_API_TOKEN=... 로만 넘기세요.
+
+# 실제 콘솔 확인 후에만 account_plan_verified = true 추가
+
+# enable_public_worker = false

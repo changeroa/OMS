@@ -12,7 +12,7 @@
 | Netlify | 월 300 크레딧 | 확인 못 함 | 확인 못 함 | 확인 못 함 | [netlify.md](./netlify.md) |
 | Supabase | DB 500MB, MAU 50,000, 프로젝트 2개 | 확인 못 함 | 무료 프로그램 확인 못 함 | 확인 못 함 | [supabase.md](./supabase.md) |
 | Neon | 프로젝트 100개, 프로젝트당 100 CU-시간과 1GB | 확인 못 함 | 최대 100,000달러 | 불필요 | [neon.md](./neon.md) |
-| Fly.io | 월 5달러어치 (카드 등록 시) | 1달러 (카드 없이) | 있음 (금액 확인 못 함) | 5달러는 필요 | [flyio.md](./flyio.md) |
+| Fly.io | 월 5달러어치 (카드 등록 시, 소진 시 유료 자동 전환 및 당월 전체 과금) | 1달러 (카드 없이) | 있음 (금액 확인 못 함) | 5달러는 필요 | [flyio.md](./flyio.md) |
 | Render | 월 750시간, Postgres 30일 만료 | 확인 못 함 | 500~100,000달러, 1년 | 확인 못 함 | [render.md](./render.md) |
 | GitHub | Actions 월 12달러어치, Codespaces 120시간 | 확인 못 함 | Startups 10,000달러, 12개월 | Startups는 필요 | [github.md](./github.md) |
 | DigitalOcean | 정적 사이트 3개 | 5달러, 90일 | Startups 12개월 (신청 중단) | 필요 | [digitalocean.md](./digitalocean.md) |

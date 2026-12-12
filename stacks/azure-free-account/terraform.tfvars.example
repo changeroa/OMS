@@ -1,0 +1,4 @@
+name = "<resource-name>"
+subscription_id = "<subscription-id>"
+location = "<location>"
+ssh_public_key = "<ssh-ed25519-public-key>"

@@ -1,7 +1,9 @@
 project_id         = "<GCP 프로젝트 ID>"
 billing_account_id = "<XXXXXX-XXXXXX-XXXXXX>"
-ssh_user           = "<사용자 이름>"
-ssh_public_key     = "<ssh-ed25519 AAAA... 공개 키>"
 # region = "us-central1"
 # zone   = "us-central1-a"
 # budget_currency = "USD"
+
+# 실제 콘솔 확인 후에만 account_plan_verified = true 추가
+
+subnetwork = "<projects/.../regions/.../subnetworks/...>"
