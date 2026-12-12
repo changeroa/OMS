@@ -74,7 +74,7 @@ resource "aws_instance" "vm" {
   }
 
   # 공인 IPv4는 시간당 과금 대상이므로 무료 한도(750시간/월) 밖이면 비용이 납니다.
-  associate_public_ip_address = true
+  associate_public_ip_address = var.assign_public_ip
 
   depends_on = [aws_budgets_budget.guard]
 

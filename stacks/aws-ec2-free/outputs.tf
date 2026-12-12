@@ -1,11 +1,11 @@
 output "public_ip" {
   description = "인스턴스 공인 IP."
-  value       = aws_instance.vm.public_ip
+  value       = var.assign_public_ip ? aws_instance.vm.public_ip : null
 }
 
 output "ssh_command" {
   description = "접속 명령."
-  value       = "ssh ec2-user@${aws_instance.vm.public_ip}"
+  value       = var.assign_public_ip ? "ssh ec2-user@${aws_instance.vm.public_ip}" : "공인 IP 꺼짐: SSM Session Manager 등으로 접속"
 }
 
 output "budget_name" {

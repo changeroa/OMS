@@ -55,3 +55,9 @@ variable "budget_amount" {
   type        = number
   default     = 1
 }
+
+variable "assign_public_ip" {
+  description = "공인 IPv4를 붙일지. 공인 IPv4는 무료 한도 밖에서 과금될 수 있어 기본은 끔. SSH가 필요하면 true로 켜고 요금표를 먼저 확인할 것."
+  type        = bool
+  default     = false
+}
