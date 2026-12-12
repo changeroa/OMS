@@ -5,7 +5,7 @@ output "public_ip" {
 
 output "ssh_command" {
   description = "접속 명령."
-  value       = var.assign_public_ip ? "ssh ${var.ssh_user}@${google_compute_instance.vm.network_interface[0].access_config[0].nat_ip}" : "공인 IP 꺼짐: gcloud compute ssh --tunnel-through-iap 로 접속"
+  value       = var.assign_public_ip ? "gcloud compute ssh oms-e2-micro --zone ${var.zone} --project ${var.project_id}" : "공인 IP 꺼짐: gcloud compute ssh --tunnel-through-iap 로 접속"
 }
 
 output "private_ip" {
