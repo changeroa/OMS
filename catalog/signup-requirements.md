@@ -1,13 +1,15 @@
 # 제공자별 가입 요구사항
 
-조사일: 2026-12-12. 방법: ego lite 브라우저(IYEN 프로필)로 각 가입 페이지를 직접 열어 첫 화면의 입력 칸, 보안 위젯(iframe), 안내 문구를 기록했다. 계정을 만들거나 카드·개인정보를 넣지 않았으므로, 이메일 인증 뒤의 단계(전화, 카드, 신원 확인)는 화면으로 확인하지 못했다. 그런 단계는 공식 문서에 적힌 내용을 옮기고 "문서 기준"으로 표시했으며, 문서로도 확인하지 못한 것은 "확인하려면 실제 제출 필요"로 남겼다.
+> **역할: 이 문서는 보충 자료다.** 가입 첫 화면에서 관찰된 필드의 기준(canonical)은 `docs/SIGNUP-REQUIREMENTS.md`다. 이 문서는 공식 문서 기준의 후속 단계(카드 임시 승인, 본인 확인, 1인 1계정 규정)와 사람이 직접 해야 하는 단계를 정리한다. 둘이 다르면 첫 화면 필드는 `docs/SIGNUP-REQUIREMENTS.md`를 따른다.
+>
+조사일: 2026-12-12. 방법: 자동화 브라우저(조사용 프로필)로 각 가입 페이지를 직접 열어 첫 화면의 입력 칸, 보안 위젯(iframe), 안내 문구를 기록했다. 계정을 만들거나 카드·개인정보를 넣지 않았으므로, 이메일 인증 뒤의 단계(전화, 카드, 신원 확인)는 화면으로 확인하지 못했다. 그런 단계는 공식 문서에 적힌 내용을 옮기고 "문서 기준"으로 표시했으며, 문서로도 확인하지 못한 것은 "확인하려면 실제 제출 필요"로 남겼다.
 
 ## 요약 표
 
 | 제공자 | 첫 화면 입력 | 이메일 인증 | 전화/SMS | 카드 | 카드 임시 승인 | 봇 탐지·CAPTCHA (화면 확인) | 신원 확인(KYC) | 1인 1계정 |
 |---|---|---|---|---|---|---|---|---|
 | AWS | 루트 이메일, 계정 이름 | 있음 ("Verify email address") | 확인하려면 실제 제출 필요 | 새 가입은 대부분 불필요, 추가 확인 시 요청 (문서 기준) | 1달러, 3~5일 (문서 기준) | 첫 화면에서는 위젯 없음 | 확인하려면 실제 제출 필요 | 기존 계정이 있으면 무료 혜택 제외 (문서 기준) |
-| Google Cloud | Google 계정 로그인 | Google 계정으로 대체 | 확인하려면 실제 제출 필요 | 필요 (문서 기준) | 0~1달러 (문서 기준) | 로그인된 프로필은 결제 화면으로 바로 이동, 위젯 확인 안 됨 | 나라에 따라 은행 계좌 확인 (문서 기준) | 1인당 300달러 크레딧 한 번 (문서 기준) |
+| Google Cloud | Google 계정 로그인 | Google 계정으로 대체 | 확인하려면 실제 제출 필요 | 필요 (문서 기준) | 0~1달러 (문서 기준) | 로그인된 프로필에서는 가입 첫 화면 확인 불가 | 나라에 따라 은행 계좌 확인 (문서 기준) | 1인당 300달러 크레딧 한 번 (문서 기준) |
 | Azure | Microsoft 계정 이메일 | Microsoft 계정 단계 | SMS (문서 기준) | 필요, 선불카드 불가 (문서 기준) | 있음 (문서 기준) | HUMAN Security(PerimeterX), fpt.live.com 지문 수집 | 확인하려면 실제 제출 필요 | 신규 고객만 (문서 기준) |
 | Oracle Cloud | 청구 국가, 이름, 성, 이메일 | 있음 ("Verify my email") | 대부분 휴대폰 필요 (문서 기준) | 대부분 필요 (문서 기준) | 확인하려면 실제 제출 필요 | 첫 화면에서는 위젯 없음 | 확인하려면 실제 제출 필요 | 명시: 1인 1계정, 여러 개 만들기 금지 |
 | Cloudflare | 이메일, 비밀번호, 필수 동의 3개 | 확인하려면 실제 제출 필요 | 확인하려면 실제 제출 필요 | 가입에는 없음 | 해당 없음 | "Let us know you are human" (Turnstile) | 없음 | 확인 못 함 |
@@ -52,7 +54,7 @@
 
 AWS는 가입 방식이 둘로 나뉜다. 새 방식("Sign up for AWS (new)")은 대부분 결제 수단 없이 시작하고, 고급 방식은 계정 설정을 처음부터 직접 정한다. 카드를 요청받으면 1달러를 3~5일간 묶어 둔다. 출처: https://docs.aws.amazon.com/accounts/latest/reference/sign-in-new.html, https://aws.amazon.com/resources/create-account/
 
-Google Cloud는 IYEN 프로필이 이미 로그인되어 있고 결제 계정이 있어서, `console.cloud.google.com/freetrial`가 기존 결제 계정 화면으로 이동했다. 새 사용자의 가입 화면은 이 프로필로 볼 수 없다. 체험판은 카드 같은 결제 수단이 필요하고, 0~1달러 임시 승인이 걸리며, 크레딧은 한 사람에게 한 번만 준다. 출처: https://cloud.google.com/free/docs/free-cloud-features
+Google Cloud는 조사에 사용한 브라우저 프로필이 이미 로그인된 상태라 `console.cloud.google.com/freetrial`가 로그인 이후 화면으로 바로 이동했고, 로그인 전 새 사용자 가입 화면은 이 프로필로 볼 수 없었다. 체험판은 카드 같은 결제 수단이 필요하고, 0~1달러 임시 승인이 걸리며, 크레딧은 한 사람에게 한 번만 준다. 출처: https://cloud.google.com/free/docs/free-cloud-features
 
 Azure 가입은 Microsoft 계정 로그인에서 시작한다. `signup.live.com`은 이메일 한 칸이지만 HUMAN Security(`iframe.hsprotect.net`)와 `fpt.live.com` 지문 수집을 함께 불러온다. 문서에는 전화번호, 선불이 아닌 신용·체크카드, Microsoft 또는 GitHub 계정이 필요하고 임시 승인이 걸린다고 되어 있다. 출처: https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0017g, https://learn.microsoft.com/en-us/azure/cost-management-billing/troubleshoot-subscription/troubleshoot-azure-sign-up
 
@@ -78,4 +80,5 @@ Hetzner는 계정을 만들 때 이메일과 비밀번호(12자 이상, 대소�
 
 ## 증거
 
-스크린샷과 원본 수집 데이터는 조사한 맥(`~/.dori/state/oms-signup-shots/`)에 있다. pass1.json은 16곳의 첫 화면, pass2.json은 재시도와 이메일 가입 화면, pass3.json은 Alibaba와 Microsoft 계정 화면이다. 저장소에는 넣지 않았다.
+스크린샷과 원본 수집 데이터는 조사한 머신의 로컬 수집 디렉터리에 있다. pass1.json은 16곳의 첫 화면, pass2.json은 재시도와 이메일 가입 화면, pass3.json은 Alibaba와 Microsoft 계정 화면이다. 저장소에는 넣지 않았다.
+
