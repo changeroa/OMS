@@ -1,5 +1,5 @@
 variable "region" {
-  description = "홈 리전 식별자(예: ap-chuncheon-1). Always Free A1은 홈 리전에서만 무료입니다."
+  description = "홈 리전 식별자(예: ap-seoul-1). Always Free 인스턴스는 홈 리전에만 만들 수 있고, 춘천(ap-chuncheon-1)에서는 A1을 만들 수 없습니다."
   type        = string
 }
 
@@ -19,22 +19,22 @@ variable "ssh_public_key" {
 }
 
 variable "ocpus" {
-  description = "A1.Flex OCPU 수. Always Free 합계 한도는 4 OCPU."
+  description = "A1.Flex OCPU 수. Always Free 합계 한도는 2 OCPU(월 1,500 OCPU 시간)."
   type        = number
-  default     = 4
+  default     = 2
   validation {
-    condition     = var.ocpus >= 1 && var.ocpus <= 4
-    error_message = "Always Free 한도(4 OCPU)를 넘을 수 없습니다."
+    condition     = var.ocpus >= 1 && var.ocpus <= 2
+    error_message = "Always Free 한도(2 OCPU)를 넘을 수 없습니다."
   }
 }
 
 variable "memory_gb" {
-  description = "A1.Flex 메모리(GB). Always Free 합계 한도는 24GB."
+  description = "A1.Flex 메모리(GB). Always Free 합계 한도는 12GB(월 9,000GB 시간)."
   type        = number
-  default     = 24
+  default     = 12
   validation {
-    condition     = var.memory_gb >= 1 && var.memory_gb <= 24
-    error_message = "Always Free 한도(24GB)를 넘을 수 없습니다."
+    condition     = var.memory_gb >= 1 && var.memory_gb <= 12
+    error_message = "Always Free 한도(12GB)를 넘을 수 없습니다."
   }
 }
 

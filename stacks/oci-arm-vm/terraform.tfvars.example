@@ -1,7 +1,7 @@
-region             = "<홈 리전, 예: ap-chuncheon-1>"
+region             = "<홈 리전, 예: ap-seoul-1, 춘천은 A1 불가>"
 tenancy_ocid       = "<ocid1.tenancy...>"
 compartment_ocid   = "<ocid1.compartment... 또는 tenancy_ocid>"
 ssh_public_key     = "<ssh-ed25519 AAAA... 공개 키>"
 budget_alert_email = "<you@example.com>"
-# ocpus = 4
-# memory_gb = 24
+# ocpus = 2
+# memory_gb = 12
