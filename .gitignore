@@ -1,0 +1,18 @@
+# Keep .terraform.lock.hcl tracked. Local credentials, state and plans stay out.
+.terraform/
+.terraformrc
+terraform.rc
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfbackend
+crash.log
+crash.*.log
+*.pem
+*.key
+.env
+.env.*

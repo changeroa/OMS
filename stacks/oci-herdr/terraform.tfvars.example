@@ -1,0 +1,4 @@
+# terraform.tfvars로 복사하고 OCI 콘솔에서 확인한 값으로 바꾸세요.
+oci_region    = "<OCI 리전 식별자>"
+instance_ocid = "<기존 Compute 인스턴스 OCID>"
+# ssh_host    = "<운영 SSH 주소>"  # 선택 사항. 조회에는 쓰지 않습니다.
