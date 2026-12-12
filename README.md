@@ -1,37 +1,48 @@
 # OMS · 오마이쌀먹
 
-Oh My Zsh처럼, 무료·저비용 인프라 구성을 한곳에 모아 Terraform으로 관리합니다. 첫 항목은 Oracle Cloud Infrastructure(OCI)에서 이미 운영 중인 herdr-core VM입니다.
+클라우드 무료 티어와 스타트업 크레딧 프로그램을 한곳에 모으고, 무료로 띄울 수 있는 리소스는 과금 가드가 붙은 Terraform 스택으로 제공합니다. 에이전트에게 `이 레포 읽고 <provider> 무료로 세팅해줘`라고 하면 [AGENTS.md](AGENTS.md) 절차대로 세팅합니다.
 
-## 폴더 구조
+## 무료 티어·스타트업 프로그램 요약 (조사일 2026-12-12)
 
-| 경로 | 역할 |
-| --- | --- |
-| `modules/oci-existing-instance/` | 인스턴스 OCID로 기존 OCI VM을 읽는 공통 모듈 |
-| `stacks/oci-herdr/` | herdr-core VM의 설정과 조회 예제. Terraform 및 OCI 공급자 버전을 이곳에서 관리 |
+| 제공자 | 항상 무료 핵심 | 체험 크레딧 | 스타트업 프로그램 | 카드 필요 | 문서 |
+|---|---|---|---|---|---|
+| AWS | Lambda 월 100만 요청, DynamoDB 25GB 등 30개 넘음 | 최대 200달러, Free 플랜 6개월 | Activate 최대 200,000달러 | 대부분 불필요 | [aws.md](catalog/aws.md) |
+| Google Cloud | e2-micro 1대, Cloud Run 월 200만 요청 | 300달러, 90일 | 최대 350,000달러, 2년 | 필요 | [gcp.md](catalog/gcp.md) |
+| Azure | B1S 등 VM 월 750시간(12개월) | 200달러, 30일 | 최대 150,000달러 | 필요 | [azure.md](catalog/azure.md) |
+| Oracle | A1 2 OCPU 12GB, Micro VM 2대, 블록 200GB | 300달러, 30일 | Free Tier 안내만 (크레딧 확인 못 함) | 필요 | [oracle.md](catalog/oracle.md) |
+| Cloudflare | Workers 하루 10만 요청, R2 10GB, D1, KV | 확인 못 함 | 10,000~350,000달러 | 확인 못 함 | [cloudflare.md](catalog/cloudflare.md) |
+| Vercel | Hobby 전송 100GB, 함수 100만 회 (비상업용) | 확인 못 함 | 최대 30,000달러 | 확인 못 함 | [vercel.md](catalog/vercel.md) |
+| Netlify | 월 300 크레딧 | 확인 못 함 | 확인 못 함 | 확인 못 함 | [netlify.md](catalog/netlify.md) |
+| Supabase | DB 500MB, MAU 50,000, 프로젝트 2개 | 확인 못 함 | 무료 프로그램 확인 못 함 | 확인 못 함 | [supabase.md](catalog/supabase.md) |
+| Neon | 프로젝트 100개, 프로젝트당 100 CU-시간과 1GB | 확인 못 함 | 최대 100,000달러 | 불필요 | [neon.md](catalog/neon.md) |
+| Fly.io | 월 5달러어치 (카드 등록 시) | 1달러 (카드 없이) | 있음 (금액 확인 못 함) | 5달러는 필요 | [flyio.md](catalog/flyio.md) |
+| Render | 월 750시간, Postgres 30일 만료 | 확인 못 함 | 500~100,000달러, 1년 | 확인 못 함 | [render.md](catalog/render.md) |
+| GitHub | Actions 월 12달러어치, Codespaces 120시간 | 확인 못 함 | Startups 10,000달러, 12개월 | Startups는 필요 | [github.md](catalog/github.md) |
+| DigitalOcean | 정적 사이트 3개 | 5달러, 90일 | Startups 12개월 (신청 중단) | 필요 | [digitalocean.md](catalog/digitalocean.md) |
+| IBM Cloud | Lite 상품 40개 넘음 | 200달러, 30일 | 확인 못 함 | 확인 못 함 | [ibm.md](catalog/ibm.md) |
+| Alibaba Cloud | 확인 못 함 | 확인 못 함 | 최대 120,000달러 + 토큰 | 확인 못 함 | [alibaba.md](catalog/alibaba.md) |
+| Hetzner | 무료 등급 없음 | 확인 못 함 | 확인 못 함 | 해당 없음 | [hetzner.md](catalog/hetzner.md) |
 
-## 첫 번째 항목: Oracle Cloud VM
+각 제공자 문서(`catalog/<provider>.md`)에 무료 한도, 체험 크레딧, 스타트업 프로그램 신청 체크리스트, 주의할 점, 공식 출처가 있습니다. 공식 페이지에서 확인하지 못한 항목은 "확인 못 함"으로 표시했습니다. 조건은 자주 바뀌니 적용 전에 출처 링크를 다시 확인하세요.
 
-확인한 운영 정보는 등록 이름 `oracle`(별칭 `oracle-1`), SSH 사용자 `ubuntu`, SSH 포트 `22`입니다. 등록 이름은 OCI 표시 이름과 다를 수 있습니다. 실제 SSH 주소는 코드에 넣지 않았습니다. OCI 리전과 인스턴스 OCID는 OCI 콘솔에서 확인한 뒤 로컬 변수 파일에만 넣으세요.
+## Terraform 스택
 
-이 스택은 **조회 전용**입니다. VM을 생성하거나 가져오거나(import) 수정하지 않고, SSH에도 연결하지 않습니다. Free Tier 적용 여부와 사용량은 OCI 콘솔에서 별도로 확인하세요. 무료 한도를 넘거나 유료 리소스를 추가하면 비용이 발생할 수 있습니다.
+| 경로 | 만드는 것 | 과금 가드 |
+| --- | --- | --- |
+| `stacks/oci-arm-vm/` | OCI Always Free Ampere A1 VM(최대 2 OCPU, 12GB) + VCN | OCI 예산 + 실지출 1% 경보 |
+| `stacks/aws-ec2-free/` | 무료 대상 EC2(t3.micro 기본, 30GB 이하 gp3), SSH 보안 그룹 | AWS Budgets 실지출·예측 경보 |
+| `stacks/gcp-e2-micro/` | 무료 리전 e2-micro VM + 30GB 표준 디스크 | Cloud Billing 예산 경보 |
+| `stacks/cloudflare-workers-d1/` | Workers 스크립트 + D1 데이터베이스 | Free 플랜은 한도 초과 시 요청이 거부되고 과금되지 않음 |
+
+각 스택은 무료 한도를 넘는 값을 변수 검증으로 막고, 과금 가드를 다른 리소스보다 먼저 만듭니다. 스타트업 프로그램은 Terraform 대상이 아니므로 카탈로그의 신청 체크리스트를 따르세요.
 
 ```sh
-cd stacks/oci-herdr
+cd stacks/<스택>
+cp terraform.tfvars.example terraform.tfvars   # 값 채우기, 커밋 금지
 terraform init
-terraform validate
+terraform plan                                 # 확인 후에만 apply
 ```
 
-여기까지는 OCI 자격 증명 없이 코드를 검증하는 단계입니다. 실제 VM을 조회하려면 아래 단계를 진행하세요.
+## 기여
 
-1. OCI provider가 지원하는 인증을 로컬에서 설정하세요. 조회에 필요한 최소 권한만 부여하세요. 개인 키나 자격 증명을 이 저장소에 넣지 마세요.
-2. `terraform.tfvars.example`을 `terraform.tfvars`로 복사하고 OCI 콘솔에서 확인한 `oci_region`과 `instance_ocid`를 채우세요. `ssh_host`는 필요할 때만 로컬에 넣으세요.
-3. `terraform plan`으로 조회 결과를 확인하세요. 이 구성은 관리 리소스가 없으므로 인프라 변경 사항은 없어야 합니다. 조회 확인에 `terraform apply`는 필요하지 않습니다.
-
-조회 결과나 상태 파일에 인스턴스 정보가 담길 수 있습니다. 실사용 변수 파일, 상태 파일, 저장한 plan은 커밋하거나 공유하지 마세요.
-
-## 인프라 추가하기
-
-- `stacks/<서비스>-<용도>/` 아래에 실행 단위를 만드세요. 여러 스택에서 쓰는 코드는 `modules/`로 분리하세요.
-- 각 스택에 사전 조건, 무료 한도와 과금 조건, 공식 링크, 검증 방법을 적으세요. 기존 인프라 조회와 새 리소스 배포는 별도로 두세요.
-- Terraform/공급자 버전을 제한하고 스택의 `.terraform.lock.hcl`을 커밋하세요. 실제 값 대신 `.tfvars.example`을 제공하세요.
-- 변경 전에 `terraform fmt -recursive -check`와 스택별 `terraform validate`를 실행하세요. 생성·변경이 있는 스택은 `plan`과 비용을 확인한 뒤에만 적용하세요.
+새 스택은 `stacks/<provider>-<resource>/`에 만들고 `terraform fmt -recursive -check`와 `terraform validate`를 통과시키세요. 카탈로그 항목에는 조사일과 공식 출처를 남기세요.
